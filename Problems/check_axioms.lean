@@ -24,6 +24,7 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   DegDiam.bridge.Statement
   DegDiam.dd_10_2_gt_91.Statement
   DegDiam.dd_11_2_gt_106.Statement
+  DegDiam.dd_11_2_gt_108.Statement
   DegDiam.dd_12_2_gt_133.Statement
   DegDiam.dd_13_2_gt_162.Statement
   DegDiam.dd_14_2_gt_183.Statement

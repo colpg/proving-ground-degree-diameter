@@ -121,3 +121,7 @@ abbrev DegDiam.dd_20_2_gt_381.Statement : Prop :=
 /-- Some graph with more than 441 vertices has no vertex with more than 6 neighbours and every two vertices within 4 steps of each other. The largest one known has 441. -/
 abbrev DegDiam.dd_6_4_gt_441.Statement : Prop :=
   ∃ n, 441 < n ∧ LeapsInBounds.DegreeDiameter.LowerBound 6 4 n
+
+/-- Some graph with more than 108 vertices has no vertex with more than 11 neighbours and every two vertices within 2 steps of each other. The largest one known has 108. -/
+abbrev DegDiam.dd_11_2_gt_108.Statement : Prop :=
+  ∃ n, 108 < n ∧ LeapsInBounds.DegreeDiameter.LowerBound 11 2 n

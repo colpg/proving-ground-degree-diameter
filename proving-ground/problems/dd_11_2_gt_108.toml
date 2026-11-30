@@ -1,0 +1,15 @@
+id = "dd_11_2_gt_108"
+kind = "settle"
+theorem = "DegDiam.dd_11_2_gt_108"
+statement = "DegDiam.dd_11_2_gt_108.Statement"
+level = "open"
+places = 3
+uses = ["bridge"]
+fidelity = "unreviewed"
+note = "Open: nobody is known to have a graph this large, and nobody is known to have ruled one out. The largest known graph with maximum degree 11 and diameter 2 has 108 vertices: listed by the registry Leaps in Bounds when it was read on 2026-11-30: the registry's page for the pair names its source. Before that the record was 106. The best upper bound in the registry Leaps in Bounds was 119 when it was read on 2026-11-30. A proof gives a graph with more than 108 vertices: any such graph counts, it need not have exactly 109. The problem `bridge` turns a graph that passes `DegDiam.ok` at every vertex into the registry's statement, and an answer may import its proof. A refutation proves that 108 is the largest possible. Checking a graph in Lean's kernel takes time that grows with the square of its size: above about 150 vertices, check a stretch of vertices in each lemma, as the README shows with measured figures, and remember that an answer has to pass six checkers. `native_decide` is not accepted. Other people are searching: look at both tables for a newer record before you spend time, and if you find one, an issue on this repository is worth more than an answer."
+
+[source]
+id = "the registry Leaps in Bounds, read 2026-11-30: 108 vertices for maximum degree 11 and diameter 2"
+address = "https://leapsinbounds.org/constants/degree-diameter-11-2/"
+open_checked = 2026-11-30
+in_words = "Some graph with more than 108 vertices has no vertex with more than 11 neighbours and every two vertices within 2 steps of each other. The largest one known has 108."

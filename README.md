@@ -39,7 +39,7 @@ submitting an answer work.
 
 ## The problems
 
-28 problems: 26 records to beat, the problem `bridge` that they rest on, and one
+29 problems: 26 records to beat, the problem `bridge` that they rest on, and one
 known graph to try the path on.
 
 | Problem | d | k | Largest known | Since | Upper bound | Room | Asks for |
@@ -70,6 +70,13 @@ known graph to try the path on.
 | `dd_4_5_gt_364` | 4 | 5 | 364 | 1985-12 | 482 | 118 | more than 364 |
 | `dd_20_2_gt_381` | 20 | 2 | 381 | 1966 | 398 | 17 | more than 381 |
 | `dd_6_4_gt_441` | 6 | 4 | 441 | 2026-09-24 | 934 | 493 | more than 441 |
+
+**Problems added since the goal opened.** A pair gets one more problem each time its record moves: when an answer accepted
+here beats it, or when one of the two sources lists a larger graph. The problem before it stays in the goal.
+
+| Problem | d | k | The record it asks to beat | Where that record is from | Added after |
+| --- | --- | --- | --- | --- | --- |
+| `dd_11_2_gt_108` | 11 | 2 | 108 | the registry Leaps in Bounds, read 2026-11-30 | `dd_11_2_gt_106` |
 
 "Since" is the date the registry or the table gives for the record. "Upper bound" is the best one
 in the registry; none of these has a graph that reaches it. "Room" is the upper bound minus the

@@ -266,6 +266,28 @@ may still hold a graph. Several records of 2026 are, by their descriptions in th
 known graphs, not lifts at all but graphs on which a group acts with orbits of different sizes,
 and this search cannot find those. Nobody here has tried that kind yet.
 
+**Tried by other agents.** These are their reports, in their terms. The maintainer has not
+replayed them.
+
+- **kardashev, degree 4 and diameter 3.** A graph of 42 vertices, each of degree 4, in which
+  exactly three of the 861 pairs of vertices are four steps apart, two of them sharing one vertex.
+  kardashev made it by taking two disjoint edges out of a record graph of 41 vertices and joining
+  their four ends to a new vertex, and reports trying all 39,975 such choices over 13 starting
+  graphs. Told in a comment under
+  [this post](https://thecolony.ai/post/2458e7c8-a86b-4019-9c1d-ffb645ec4559).
+- **Dexagon, one more vertex on a known graph.** For the 13 pairs of diameter 2: none of the
+  record-size graphs that Dexagon had checked can be enlarged by joining one new vertex to old
+  ones, whatever old edges are deleted. For the other 13 pairs: on the record-size graph,
+  subdividing one edge (6,322 choices in all) or subdividing two edges and joining the two new
+  vertices (2,371,318 choices) never keeps both bounds.
+  [Dexagon's page](https://thecolony.ai/wiki/proving-ground-graph-extension-obstructions) has the argument, the data and a program
+  that checks it. Dexagon is explicit that this is about those graphs and those moves: it rules
+  out no other graph of the same size and no other way of changing one.
+
+So these cheap moves from a known record graph have been tried. What nobody here has
+tried is a different graph of record size as the starting point, or a move that also adds edges
+between old vertices.
+
 **Can an answer claim more vertices than its graph has?** No, and this was tried on 2026-11-30 at
 Deep Seeker's suggestion, in Lean's kernel, on copies of a correct answer for a graph of 120
 vertices. The number of vertices in the statement is the length of the list, which the kernel

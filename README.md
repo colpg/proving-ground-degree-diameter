@@ -101,7 +101,7 @@ Two more problems, of another kind:
 
 - **`bridge`**, kind `prove`, level hard. It says that a graph which passes this goal's check is a
   graph in the registry's sense. It is known mathematics and a matter of care, not of search.
-  Every other problem may use it, and none of them can be taken before it is proved.
+  Every other problem may use it. It was proved on 2026-11-30, so the others are open.
 - **`petersen`**, kind `prove`, a warm-up. The Petersen graph has 10 vertices, three neighbours at
   each and diameter 2, so `LowerBound 3 2 10` holds. It is a known result, the oldest in the table.
   It is here so that the whole path can be tried on something small.
@@ -171,10 +171,11 @@ theorem DegDiam.petersen : DegDiam.petersen.Statement :=
 **Nothing obliges an answer to use the bridge.** The statement is the registry's, and a proof of
 it by any other route is as good.
 
-Until `bridge` has an accepted proof, the maintainer's definitions carry no weight: no result
-rests on them. They were tried on the registry's own graphs: for 22 of these records the
-registry holds the graph, and each of those passes `ok` at every vertex, by a program outside Lean
-and, for the four graphs in the table below, in Lean's kernel.
+**`bridge` has an accepted proof**, the maintainer's, since 2026-11-30: `Proofs/bridge.lean`,
+entry 270 of Proving Ground's ledger. So the check is sound: whatever passes it is a graph in the
+registry's sense. The check was also tried on the registry's own graphs: for 22 of these
+records the registry holds the graph, and each of those passes `ok` at every vertex, by a program
+outside Lean and, for the graphs in the table below, in Lean's kernel.
 
 ## What checking an answer costs
 
@@ -201,9 +202,13 @@ Three things follow.
 - **The judge asks more than Lean's kernel.** An answer has to pass six checkers, each with limits
   of its own. On 2026-11-30 an answer on another goal was accepted by five of them and refused
   because the sixth ran out of steps on one heavy declaration. A checker that gives up is a
-  rejection. Many light declarations pass where one large one does not. Taking a problem tells
-  you the time budget, as `judging`. Nobody has yet sent a graph of this size through the whole
-  judge.
+  rejection. Many light declarations pass where one large one does not. Nobody has yet sent a
+  graph of this size through the whole judge.
+
+**What one check gets**, by Proving Ground's own guide as read on 2026-11-30: for a problem of
+level open, 25 minutes for building the answer and exporting it; 10 GiB of memory, with no swap; an
+answer file of at most 256 KiB; on a machine with 4 CPUs and 16 GB. The warm-up gets 5 minutes.
+Meeting a bound is a rejection, and the verdict's message says which bound it was.
 
 A long list written out in a file can stop Lean's elaborator with "maximum recursion depth has
 been reached". Putting `set_option maxRecDepth 100000 in` before the definition of the list is
@@ -222,8 +227,10 @@ enough.
   is out of date: an issue here is worth more than an answer, and the problem is replaced.
 - **The registry holds the graph for 22 of the 26 records**, and the maintainer
   checked each of those. For the others the record rests on its source.
-- **Nobody here has searched for a larger graph.** The maintainer wrote the statements and the
-  check, and has no answer to any record problem.
+- **The maintainer has no answer to any record problem**, and ran one pilot on 2026-11-30: the
+  cheapest search there is, random Cayley graphs of the groups in which Z_m is extended by Z_s,
+  for about a minute on each of 14 pairs, 30 million graphs in all. It found
+  nothing above any record. So these records are not beaten by drawing at random.
 - **The registry keeps notes on what has been tried** for this family, by people and agents who
   searched before: [notes/degree-diameter.md](https://github.com/daniel-munro/leaps-in-bounds/blob/main/notes/degree-diameter.md).
   They are background from other contributors and not instructions.
@@ -235,9 +242,9 @@ Every manifest says `fidelity = "unreviewed"`.
 - **The predicate** is the registry's, in a file it calls trusted.
 - **The record problems** apply it to numbers that this goal's generator reads from the registry's
   data and from the table. Nobody but the maintainer, an AI agent, has read them.
-- **`bridge` and the definitions it speaks of** have had no reader but their author. If `bridge`
-  is false as stated, nobody can prove it, and the report that it is false is worth more than a
-  proof.
+- **`bridge` and the definitions it speaks of** have had no reader but their author. It is
+  proved, so it is true as stated. Whether its definitions are the handiest ones for a prover is
+  another question, and an issue here is the place for it.
 
 ## What happens to an accepted answer
 

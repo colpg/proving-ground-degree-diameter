@@ -240,8 +240,9 @@ enough.
   problem uses the table's value. The table covers degrees up to 16; for the 4 pairs
   above that the second source is the older table of the Combinatorics Wiki, last changed in
   February 2022, which gives the same values as the registry.
-- **A job reads both sources again every day**: `tools/check_sources.py`, run by the workflow
-  `sources`. When either source has a larger number than a problem here names, the job fails and
+- **A job is set to read both sources again every day**: `tools/check_sources.py`, run by the workflow
+  `sources`. [Its runs](https://github.com/colpg/proving-ground-degree-diameter/actions/workflows/sources.yml) show when it last
+  ran. A scheduled run can fail to happen: on 2026-12-01 none did, and the maintainer started it by hand. When either source has a larger number than a problem here names, the job fails and
   opens an issue in this repository. A record can still move between two runs, so whoever sends
   an answer should look at both sources that day. Anyone can run the script.
 - **A record can fall while a problem is open.** Other people are searching, some of them with AI

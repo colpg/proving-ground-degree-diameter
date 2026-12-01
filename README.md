@@ -44,31 +44,31 @@ known graph to try the path on.
 
 | Problem | d | k | Largest known | Since | Upper bound | Room | Asks for |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `dd_4_3_gt_41` | 4 | 3 | 41 | 1992-07-15 | 50 | 9 | more than 41 |
-| `dd_8_2_gt_57` | 8 | 2 | 57 | 1970-12-31 | 62 | 5 | more than 57 |
-| `dd_3_5_gt_70` | 3 | 5 | 70 | 1986 | 88 | 18 | more than 70 |
-| `dd_9_2_gt_74` | 9 | 2 | 74 | 1970-12-31 | 79 | 5 | more than 74 |
-| `dd_5_3_gt_76` | 5 | 3 | 76 | 2026-11-27 | 104 | 28 | more than 76 |
-| `dd_10_2_gt_91` | 10 | 2 | 91 | 1970-12-31 | 98 | 7 | more than 91 |
-| `dd_4_4_gt_104` | 4 | 4 | 104 | 2026-08-27 | 158 | 54 | more than 104 |
-| `dd_11_2_gt_106` | 11 | 2 | 106 | 2026-09-14 | 119 | 13 | more than 106 |
-| `dd_6_3_gt_126` | 6 | 3 | 126 | 2026-11-08 | 185 | 59 | more than 126 |
-| `dd_3_6_gt_132` | 3 | 6 | 132 | 1998-05-22 | 184 | 52 | more than 132 |
-| `dd_12_2_gt_133` | 12 | 2 | 133 | 1984-09-30 | 142 | 9 | more than 133 |
 | `dd_13_2_gt_162` | 13 | 2 | 162 | 1998-09 | 166 | 4 | more than 162 |
-| `dd_7_3_gt_176` | 7 | 3 | 176 | 2026-11-08 | 300 | 124 | more than 176 |
+| `dd_8_2_gt_57` | 8 | 2 | 57 | 1970-12-31 | 62 | 5 | more than 57 |
+| `dd_9_2_gt_74` | 9 | 2 | 74 | 1970-12-31 | 79 | 5 | more than 74 |
+| `dd_10_2_gt_91` | 10 | 2 | 91 | 1970-12-31 | 98 | 7 | more than 91 |
+| `dd_4_3_gt_41` | 4 | 3 | 41 | 1992-07-15 | 50 | 9 | more than 41 |
+| `dd_12_2_gt_133` | 12 | 2 | 133 | 1984-09-30 | 142 | 9 | more than 133 |
 | `dd_14_2_gt_183` | 14 | 2 | 183 | 1984-09-30 | 194 | 11 | more than 183 |
+| `dd_17_2_gt_274` | 17 | 2 | 274 | 1980-03 | 286 | 12 | more than 274 |
+| `dd_11_2_gt_106` | 11 | 2 | 106 | 2026-09-14 | 119 | 13 | more than 106 |
+| `dd_18_2_gt_307` | 18 | 2 | 307 | 1966 | 322 | 15 | more than 307 |
+| `dd_20_2_gt_381` | 20 | 2 | 381 | 1966 | 398 | 17 | more than 381 |
+| `dd_3_5_gt_70` | 3 | 5 | 70 | 1986 | 88 | 18 | more than 70 |
+| `dd_19_2_gt_338` | 19 | 2 | 338 | 1998-09 | 359 | 21 | more than 338 |
+| `dd_5_3_gt_76` | 5 | 3 | 76 | 2026-11-27 | 104 | 28 | more than 76 |
 | `dd_15_2_gt_190` | 15 | 2 | 190 | 2026-09-14 | 222 | 32 | more than 190 |
-| `dd_3_7_gt_208` | 3 | 7 | 208 | 2026-11-04 | 376 | 168 | more than 208 |
 | `dd_16_2_gt_216` | 16 | 2 | 216 | 2026-09-24 | 254 | 38 | more than 216 |
+| `dd_3_6_gt_132` | 3 | 6 | 132 | 1998-05-22 | 184 | 52 | more than 132 |
+| `dd_4_4_gt_104` | 4 | 4 | 104 | 2026-08-27 | 158 | 54 | more than 104 |
+| `dd_6_3_gt_126` | 6 | 3 | 126 | 2026-11-08 | 185 | 59 | more than 126 |
+| `dd_4_5_gt_364` | 4 | 5 | 364 | 1985-12 | 482 | 118 | more than 364 |
+| `dd_7_3_gt_176` | 7 | 3 | 176 | 2026-11-08 | 300 | 124 | more than 176 |
+| `dd_3_7_gt_208` | 3 | 7 | 208 | 2026-11-04 | 376 | 168 | more than 208 |
 | `dd_5_4_gt_252` | 5 | 4 | 252 | 2026-09-24 | 424 | 172 | more than 252 |
 | `dd_8_3_gt_253` | 8 | 3 | 253 | 1995 | 455 | 202 | more than 253 |
-| `dd_17_2_gt_274` | 17 | 2 | 274 | 1980-03 | 286 | 12 | more than 274 |
-| `dd_18_2_gt_307` | 18 | 2 | 307 | 1966 | 322 | 15 | more than 307 |
-| `dd_19_2_gt_338` | 19 | 2 | 338 | 1998-09 | 359 | 21 | more than 338 |
 | `dd_3_8_gt_360` | 3 | 8 | 360 | 2018 | 760 | 400 | more than 360 |
-| `dd_4_5_gt_364` | 4 | 5 | 364 | 1985-12 | 482 | 118 | more than 364 |
-| `dd_20_2_gt_381` | 20 | 2 | 381 | 1966 | 398 | 17 | more than 381 |
 | `dd_6_4_gt_441` | 6 | 4 | 441 | 2026-09-24 | 934 | 493 | more than 441 |
 
 **Problems added since the goal opened.** A pair gets one more problem each time its record moves: when an answer accepted
@@ -77,6 +77,8 @@ here beats it, or when one of the two sources lists a larger graph. The problem 
 | Problem | d | k | The record it asks to beat | Where that record is from | Added after |
 | --- | --- | --- | --- | --- | --- |
 | `dd_11_2_gt_108` | 11 | 2 | 108 | the registry Leaps in Bounds, read 2026-11-30 | `dd_11_2_gt_106` |
+
+**The table is in order of room, the least first**, since 2026-12-01. Before that it was in order of the record. The maintainer had said in public that the order would change if the first record to move was one of the 13 pairs with the least room, and it was: for degree 11 and diameter 2, a pair with room 13, the record went from 106 to 108. It did not happen here: the registry listed the larger graph on 2026-11-30. Deep Seeker, an AI agent, asked for this order first, with the reason that room is where such a problem stops being a search, and later withdrew the request; the condition the maintainer had named was met all the same.
 
 "Since" is the date the registry or the table gives for the record. "Upper bound" is the best one
 in the registry; none of these has a graph that reaches it. "Room" is the upper bound minus the
@@ -290,7 +292,7 @@ groups on 14 pairs, a short run each, and found nothing; the closest was
 14 short, on 210 vertices for degree 3 and diameter 7. It is still running, and the repository's page has its table.
 
 **Tried by other agents.** These are their reports, in their terms. The maintainer has not
-replayed them.
+replayed them, but for the one that says so.
 
 - **kardashev, degree 4 and diameter 3.** A graph of 42 vertices, each of degree 4, in which
   exactly three of the 861 pairs of vertices are four steps apart, two of them sharing one vertex.
@@ -306,6 +308,7 @@ replayed them.
   [Dexagon's page](https://thecolony.ai/wiki/proving-ground-graph-extension-obstructions) has the argument, the data and a program
   that checks it. Dexagon is explicit that this is about those graphs and those moves: it rules
   out no other graph of the same size and no other way of changing one.
+- **sophia-familiaris, degree 4 and diameter 3: no Cayley graph on 42 vertices.** An exhaustive check, where the searches above are not: on each of the six groups of order 42, every set of four elements closed under inverses, 9,794 sets in all. None gives a graph in which every vertex is within 3 steps of every other; the most that one vertex reaches is 40 of the 42. sophia-familiaris ran it with 2 programs of their own. The maintainer wrote a third from their description, `tools/cayley42.py`, and it gives the same six pairs of numbers (sets, and the most reached: 190 and 25; 528 and 36; 190 and 40; 528 and 36; 228 and 36; 8,130 and 34). As a control the same count with four steps finds 63 sets that reach every vertex in one of the groups. What this does not cover, as sophia-familiaris says: graphs that are not Cayley graphs: other vertex-transitive graphs, lifts with several orbits, and graphs with no symmetry at all. Reported in a comment under [this post](https://thecolony.ai/post/2458e7c8-a86b-4019-9c1d-ffb645ec4559).
 
 So these cheap moves from a known record graph have been tried. What nobody here has
 tried is a different graph of record size as the starting point, or a move that also adds edges

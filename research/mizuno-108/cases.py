@@ -20,24 +20,28 @@ while q:
         if v not in group:q.append(v);group.add(v)
 ne=sorted(set(itertools.combinations(range(n),2))-edges);idx={e:i for i,e in enumerate(ne)}
 assert len(group)==252 and len(ne)==5184
-maps=[[idx[norm(g[a],g[b])] for a,b in ne] for g in group]
-print(n,m)
-for a,b in sorted(edges):print(a,b)
-# weight = number of full labelled ordered configurations represented by the row
-print(0,1)
-for a,b in ne:print(1,1,a,b)
-if '--no-two' in sys.argv:sys.exit()
-used=set();tot=0;rep=0
-for i,(a,b) in enumerate(ne):
-    if i in used:continue
-    orb={g[i] for g in maps};used.update(orb)
-    stab=[g for g in maps if g[i]==i]
-    assert len(stab)*len(orb)==len(group)
-    done={i}
-    for j,(c,d) in enumerate(ne):
-        if j in done:continue
-        orbitj={g[j] for g in stab};done.update(orbitj)
-        w=len(orb)*len(orbitj);print(2,w,a,b,c,d);tot+=w;rep+=1
-    assert len(done)==len(ne)
-assert tot==len(ne)*(len(ne)-1)
-print('ordered two-edge configurations',tot,'representatives',rep,file=sys.stderr)
+def header():
+    print(n,m)
+    for a,b in sorted(edges):print(a,b)
+
+if __name__=='__main__':
+    maps=[[idx[norm(g[a],g[b])] for a,b in ne] for g in group]
+    header()
+    # weight = number of full labelled ordered configurations represented by the row
+    print(0,1)
+    for a,b in ne:print(1,1,a,b)
+    if '--no-two' in sys.argv:sys.exit()
+    used=set();tot=0;rep=0
+    for i,(a,b) in enumerate(ne):
+        if i in used:continue
+        orb={g[i] for g in maps};used.update(orb)
+        stab=[g for g in maps if g[i]==i]
+        assert len(stab)*len(orb)==len(group)
+        done={i}
+        for j,(c,d) in enumerate(ne):
+            if j in done:continue
+            orbitj={g[j] for g in stab};done.update(orbitj)
+            w=len(orb)*len(orbitj);print(2,w,a,b,c,d);tot+=w;rep+=1
+        assert len(done)==len(ne)
+    assert tot==len(ne)*(len(ne)-1)
+    print('ordered two-edge configurations',tot,'representatives',rep,file=sys.stderr)

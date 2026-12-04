@@ -1,113 +1,228 @@
 #!/usr/bin/env python3
-"""check_sources.py [--registry FILE] [--table FILE] [--tree FILE]
+"""Watch the current strict thresholds N(d,k) > R, in both directions.
 
-Has a record moved? Each problem `dd_<d>_<k>_gt_<N>` of this goal says that N is the largest number of vertices
-known for the pair (d, k). This script reads the two sources again:
-
-  * the registry Leaps in Bounds: literature/bounds/degree-diameter.csv at the head of its main branch, and its
-    certificates, which can hold a larger graph than that table has yet (the larger of the two counts);
-  * Francesc Comellas's table of the largest known (degree, diameter) graphs;
-
-and compares. It prints one line for each problem. It exits 0 when no source has a larger number than a problem
-names, 1 when one has (the problem then asks a question that somebody has answered, and the maintainer has to
-add its successor and say so), and 2 when a source could not be read or understood, which is not a clean bill.
-
-With --registry, --table or --tree it reads a saved copy instead of fetching, which is how it is tested.
-Standard library only."""
-import json, csv, glob, io, os, re, sys, urllib.request
+0: no settlement found in these sources; 1: a threshold appears settled;
+2: incomplete or conflicting evidence. No verdict or standing is changed here.
+Use --registry FILE --tree FILE --table FILE to replay saved inputs offline.
+"""
+import argparse
+import csv
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from http.client import HTTPException
+import io
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import tomllib
+import urllib.request
 
 REGISTRY = "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/main/literature/bounds/degree-diameter.csv"
+TREE = "https://api.github.com/repos/daniel-munro/leaps-in-bounds/git/trees/main?recursive=1"
 TABLE = "https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html"
-HERE = os.path.dirname(os.path.abspath(__file__))
+PROBLEMS = Path(__file__).resolve().parents[1] / "proving-ground" / "problems"
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; generic-client)"})
-    with urllib.request.urlopen(req, timeout=60) as r:
+@dataclass
+class Bounds:
+    lower: int | None = None
+    upper: int | None = None
+
+    def add(self, lower=None, upper=None):
+        if lower is not None:
+            self.lower = lower if self.lower is None else max(self.lower, lower)
+        if upper is not None:
+            self.upper = upper if self.upper is None else min(self.upper, upper)
+
+    def __str__(self):
+        return f"{self.lower or '?'}..{self.upper or '?'}"
+
+
+def read_source(path, url):
+    if path:
+        return Path(path).read_text(encoding="utf-8", errors="replace")
+    headers = {"User-Agent": "degree-diameter-source-check"}
+    if url == TREE and os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
         return r.read().decode("utf-8", errors="replace")
 
 
-def fetch_tree():
-    """The list of every file of the registry's repository at the head of its main branch, from GitHub's API. The
-    registry's certificates are files named <constant>-<lower|upper>-<value>.yml, and a certificate can hold a bound
-    that its table of the literature does not have yet."""
-    headers = {"User-Agent": "generic-client", "Accept": "application/vnd.github+json"}
-    if os.environ.get("GITHUB_TOKEN"): headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
-    req = urllib.request.Request("https://api.github.com/repos/daniel-munro/leaps-in-bounds/git/trees/main?recursive=1", headers=headers)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode("utf-8"))
+def literature_records(text):
+    records = {}
+    rows = csv.DictReader(io.StringIO(text))
+    if not {"constant", "lower_bound", "upper_bound"}.issubset(rows.fieldnames or []):
+        raise ValueError("registry CSV is missing its bound columns")
+    for row in rows:
+        m = re.fullmatch(r"degree-diameter-(\d+)-(\d+)", row["constant"])
+        if m:
+            pair = tuple(map(int, m.groups()))
+            lo, hi = (row[col].strip() for col in ("lower_bound", "upper_bound"))
+            records.setdefault(pair, Bounds()).add(int(lo) if lo else None, int(hi) if hi else None)
+    return records
 
 
-def certificates(tree, family, side):
-    """The registry's certificates of one family and one side, by constant: every value a certificate claims."""
-    out = {}
-    for e in tree.get("tree", []):
-        m = re.fullmatch(r"certificates/%s/(.+)-%s-(\d+)\.yml" % (re.escape(family), side), e.get("path", ""))
-        if m: out.setdefault(m.group(1), []).append(int(m.group(2)))
-    return out
-
-def arg(name):
-    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
-
-
-def registry_records(text):
-    best = {}
-    for row in csv.DictReader(io.StringIO(text)):
-        m = re.fullmatch(r"degree-diameter-(\d+)-(\d+)", row.get("constant", ""))
-        if m and row.get("lower_bound", "").strip().isdigit():
-            key = (int(m.group(1)), int(m.group(2)))
-            best[key] = max(best.get(key, 0), int(row["lower_bound"]))
-    return best
+def certificate_records(tree):
+    if tree.get("truncated") is not False or not isinstance(tree.get("tree"), list):
+        raise ValueError("missing or truncated registry certificate tree")
+    records = {}
+    for e in tree["tree"]:
+        m = re.fullmatch(r"certificates/degree-diameter/degree-diameter-(\d+)-(\d+)-(lower|upper)-(\d+)\.yml",
+                         e["path"])
+        if m and e.get("type", "blob") == "blob":
+            d, k, side, value = m.groups()
+            records.setdefault((int(d), int(k)), Bounds()).add(**{side: int(value)})
+    return records
 
 
-def table_records(html):
-    best = {}
-    for m in re.finditer(r'href="desc_g/desc_g(\d+)\.html#(\d+)"[^>]*>(.*?)</A>', html, flags=re.I | re.S):
-        k, anchor, cell = m.group(1), m.group(2), m.group(3)
-        if not anchor.endswith(k) or len(anchor) <= len(k):
+class ComellasTable(HTMLParser):
+    """Only bold record digits inside a general-graph table cell denote optimality.
+
+    Both <b><a>10</a></b> and <a><b>15</b></a> occur. A bold label or Cayley
+    asterisk beside a plain number is not an upper bound.
+    """
+    def __init__(self):
+        super().__init__()
+        self.records = {}
+        self.in_cell = False
+        self.bold = 0
+        self.pair = None
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "td":
+            self.in_cell, self.bold, self.pair = True, 0, None
+        elif self.in_cell and tag in ("b", "strong"):
+            self.bold += 1
+        elif self.in_cell and tag == "a":
+            href = (dict(attrs).get("href") or "").strip()
+            m = re.fullmatch(r"(?:\./)?desc_g/desc_g(\d+)\.html#(\d+)", href, re.I)
+            if m:
+                k, anchor = m.groups()
+                if anchor.endswith(k) and len(anchor) > len(k):
+                    self.pair = (int(anchor[:-len(k)]), int(k))
+                    self.parts = []
+
+    def handle_data(self, data):
+        if self.pair:
+            self.parts.append((data, self.bold > 0))
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.pair:
+            number = "".join("".join(s.split()) for s, _ in self.parts).strip("*∗")
+            if not re.fullmatch(r"[0-9]+", number):
+                raise ValueError(f"unrecognised Comellas record for {self.pair}")
+            optimal = all(bold for s, bold in self.parts if any(c.isdigit() for c in s))
+            self.records.setdefault(self.pair, Bounds()).add(int(number), int(number) if optimal else None)
+            self.pair = None
+        elif tag in ("b", "strong") and self.in_cell:
+            self.bold = max(0, self.bold - 1)
+        elif tag == "td":
+            self.in_cell, self.bold, self.pair = False, 0, None
+
+
+def table_records(text):
+    legend = " ".join(re.sub("<[^>]*>", " ", text).lower().split())
+    if "entries in boldface are optimal" not in legend:
+        raise ValueError("Comellas table no longer identifies boldface entries as optimal")
+    parser = ComellasTable()
+    parser.feed(text)
+    parser.close()
+    return parser.records
+
+
+def thresholds(paths):
+    top = {}
+    for path in paths:
+        m = re.fullmatch(r"dd_(\d+)_(\d+)_gt_(\d+)\.toml", path.name)
+        d, k, n = map(int, m.groups())
+        if (d, k) not in top or n > top[d, k][0]:
+            with path.open("rb") as f:
+                manifest = tomllib.load(f)
+            # Choose the newest threshold BEFORE checking its standing/withdrawal.
+            # Otherwise retiring it could bring an older target back every day.
+            level = manifest.get("level")
+            standing = manifest.get("standing", "open" if level == "open" else "known")
+            if (level not in ("open", "warm-up", "solid", "hard") or standing not in ("known", "open")
+                    or (level == "open" and standing != "open")):
+                raise ValueError(f"{path.name}: unrecognised level/standing {level!r}/{standing!r}")
+            top[d, k] = n, standing == "open" and not manifest.get("withdrawn")
+    if not top:
+        raise ValueError("no record problem found")
+    return {pair: n for pair, (n, active) in top.items() if active}
+
+
+def compare(top, literature, certs, table):
+    settled = errors = 0
+    for (d, k), target in sorted(top.items()):
+        pair = d, k
+        lit, cert, tab = (source.get(pair, Bounds()) for source in (literature, certs, table))
+        known = Bounds()
+        for bounds in (lit, cert, tab):
+            known.add(bounds.lower, bounds.upper)
+        lo, hi = known.lower, known.upper
+        problem = f"dd_{d}_{k}_gt_{target}"
+        detail = f"{problem}: literature {lit}; certificates {cert}; Comellas {tab}"
+        missing = []
+        if lo is None or lo < target:
+            missing.append("no source corroborates the stated record")
+        if lit.upper is None and cert.upper is None:
+            missing.append("no registry upper bound")
+        if 3 <= d <= 16 and 2 <= k <= 10 and tab.lower is None:
+            missing.append("expected Comellas cell missing")
+        if missing:
+            print(f"INCOMPLETE {detail}: {'; '.join(missing)}")
+            errors += 1
+        if hi is not None and hi < max(target, lo or 0):
+            state, reason = "CONFLICT", f"upper {hi} is below a recorded graph; do not infer a verdict"
+            errors += 1
+        elif lo is not None and lo > target:
+            state, reason = "MOVED", f"a graph of order {lo} exceeds {target}"
+            if lo == hi:
+                reason += "; its new order is also reported optimal (no successor)"
+            settled += 1
+        elif hi == target and lo == target:
+            state, reason = "OPTIMAL", f"upper {hi} matches the record; no larger graph (no successor)"
+            settled += 1
+        else:
+            if not missing:
+                print(f"UNCHANGED {detail}")
             continue
-        digits = re.sub(r"&[a-z]+;|[^0-9]", "", cell)
-        if digits:
-            best[(int(anchor[:-len(k)]), int(k))] = int(digits)
-    return best
+        print(f"{state} {detail}: {reason}. https://leapsinbounds.org/constants/degree-diameter-{d}-{k}/")
+    print(f"{settled} of {len(top)} thresholds appear settled; data problems: {errors}")
+    return 2 if errors else 1 if settled else 0
 
 
 def main():
-    problems = []
-    for path in sorted(glob.glob(os.path.join(HERE, "..", "proving-ground", "problems", "dd_*_gt_*.toml"))):
-        m = re.fullmatch(r"dd_(\d+)_(\d+)_gt_(\d+)\.toml", os.path.basename(path))
-        problems.append((int(m.group(1)), int(m.group(2)), int(m.group(3))))
-    if not problems:
-        print("no record problem found: nothing was compared"); return 2
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("registry", "table", "tree"):
+        parser.add_argument("--" + name, metavar="FILE")
+    args = parser.parse_args()
+    print("Source check at", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
     try:
-        reg = registry_records(open(arg("--registry"), encoding="utf-8").read() if arg("--registry") else fetch(REGISTRY))
-        tab = table_records(open(arg("--table"), encoding="utf-8", errors="replace").read() if arg("--table") else fetch(TABLE))
-    except Exception as e:
-        print("a source could not be read: %s" % e); return 2
-    try:
-        tree = json.loads(open(arg("--tree"), encoding="utf-8").read()) if arg("--tree") else fetch_tree()
-    except Exception as e:
-        print("the registry's list of files could not be read: %s" % e); return 2
-    certs = certificates(tree, "degree-diameter", "lower")
-    if tree.get("truncated") or len(certs) < 20:
-        print("the registry's list of files was read but not understood: %d constants with a certificate, truncated %s" % (len(certs), tree.get("truncated"))); return 2
-    for name, values in certs.items():
-        m = re.fullmatch(r"degree-diameter-(\d+)-(\d+)", name)
-        if m: key = (int(m.group(1)), int(m.group(2))); reg[key] = max(reg.get(key, 0), max(values))
-    if len(reg) < 20 or len(tab) < 20:
-        print("a source was read but not understood: %d pairs from the registry, %d from the table" % (len(reg), len(tab))); return 2
-    moved = 0
-    # the largest record this goal names for a pair: a successor problem supersedes its predecessor
-    top = {}
-    for d, k, n in problems: top[(d, k)] = max(top.get((d, k), 0), n)
-    for (d, k), n in sorted(top.items()):
-        r, t = reg.get((d, k)), tab.get((d, k))
-        state = "as stated"
-        if (r or 0) > n or (t or 0) > n: state = "MOVED"; moved += 1
-        elif r is None and t is None: state = "in neither source"
-        print("(%d, %d): this goal says %d, the registry %s, the table %s: %s" % (d, k, n, r if r is not None else "has no row", t if t is not None else "has no cell", state))
-    print("%d of %d pairs moved" % (moved, len(top)))
-    return 1 if moved else 0
+        top = thresholds(PROBLEMS.glob("dd_*_gt_*.toml"))
+    except (OSError, ValueError) as e:
+        print(f"INCOMPLETE goal manifests: {e}")
+        return 2
+    sources = []
+    for label, path, url, parse in (
+        ("registry literature", args.registry, REGISTRY, literature_records),
+        ("registry certificates", args.tree, TREE, lambda text: certificate_records(json.loads(text))),
+        ("Comellas", args.table, TABLE, table_records),
+    ):
+        try:
+            source = parse(read_source(path, url))
+            if len(source) < 20 or source.get((3, 2)) != Bounds(10, 10):
+                raise ValueError("expected at least 20 pairs and the known Petersen optimum (3,2)=10")
+            sources.append(source)
+        except (OSError, HTTPException, ValueError, KeyError, TypeError, AttributeError, csv.Error) as e:
+            print(f"INCOMPLETE {label}: {e}")
+            sources.append({})
+    code = compare(top, *sources)
+    return code if all(sources) else 2  # still report credible findings from the other source
 
 
 if __name__ == "__main__":

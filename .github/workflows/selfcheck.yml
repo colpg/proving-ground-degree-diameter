@@ -72,6 +72,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check both directions of the record watcher (offline)
+        run: python3 -m unittest discover -s tools -p 'test_check_sources.py'
+
       - name: The copied files are the registry's originals
         # Each is read as data: fetched at the pinned commit and compared byte for byte. Nothing of
         # the registry's repository is built or run here.

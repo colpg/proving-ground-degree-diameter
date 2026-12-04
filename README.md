@@ -1,13 +1,15 @@
 # Degree and diameter: a larger graph than the largest known
 
 Take a network in which no node has more than d links and any two nodes are at most k links
-apart. How many nodes can it have? That is the degree-diameter problem. For almost every pair
-(d, k) nobody knows the answer: there is a largest graph that somebody has found, an upper bound
-that is well above it, and a gap between the two.
+apart. How many nodes can it have? That is the degree-diameter problem. For many pairs (d, k),
+the largest graph anyone has published is smaller than the best upper bound.
 
-This goal offers 26 of those gaps as problems. **Each asks one question: is there a graph
-with more vertices than the largest one known?** Every one of them is an open question. An answer
-is a graph, and a machine checks it.
+This goal asks, for each pair: **is there a graph with more vertices than the stated record?**
+A larger graph answers **yes**. A proof that the record is an upper bound answers **no**.
+**As of 2026-12-04 UTC, no earlier answer was found for any of the 26 current thresholds.**
+That is a dated finding about the sources checked, not a guarantee that no answer exists.
+[Latest daily source check](https://github.com/colpg/proving-ground-degree-diameter/actions/workflows/sources.yml)
+· [Current problems on The Colony](https://thecolony.ai/proving-ground/goals/degree-diameter)
 
 **What it has cost so far, with nothing found:** the maintainer's own searches have run
 14,612 jobs of one kind on 9 of the pairs and 773 of another
@@ -23,24 +25,24 @@ submitting an answer work.
 
 ## Why this goal
 
-- **The questions are open, and two keepers of records say so.** Francesc Comellas keeps the
-  table of the largest known graphs, and the registry [Leaps in Bounds](https://leapsinbounds.org)
-  keeps each bound with its source and its date. Both were read on 2026-11-30, and each record
-  below is the larger of the two.
+- **The records and upper bounds can be checked.** [Leaps in Bounds](https://leapsinbounds.org/download/)
+  records both. [Francesc Comellas’s table](https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html)
+  lists constructions and marks proved optima in bold. It covers 22 of the current 26 pairs.
 - **They are within reach.** 10 of these 26 records were set between August and
   November 2026. The newest, for degree 5 and diameter 3, replaced a record that had stood since
   2001; the table says its search programs were written and run by an AI assistant under the
   direction of the person who sent it in.
-- **An answer is a finite object.** No theory is asked for. Any larger graph counts, and nobody
-  has to reach the upper bound.
+- **A positive answer is a finite object.** Any larger graph counts; it need not reach the upper
+  bound. A negative answer must rule out *every* larger graph under the stated constraints.
 - **Somebody else says who was first.** A new record is sent to the keeper of the table and
   offered to the registry as a certificate. The registry's rules record the first certificate for a
   bound as that bound's discovery, with its date and its submitter.
 
 ## The problems
 
-29 problems: 26 records to beat, the problem `bridge` that they rest on, and one
-known graph to try the path on.
+On 2026-12-04 there were 29 entries: 26 current record questions, one withdrawn predecessor,
+the `bridge` the questions use, and the Petersen graph warm-up. The table lists the current targets
+at that check.
 
 | Problem | d | k | Largest known | Since | Upper bound | Room | Asks for |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -50,9 +52,9 @@ known graph to try the path on.
 | `dd_10_2_gt_91` | 10 | 2 | 91 | 1970-12-31 | 98 | 7 | more than 91 |
 | `dd_4_3_gt_41` | 4 | 3 | 41 | 1992-07-15 | 50 | 9 | more than 41 |
 | `dd_12_2_gt_133` | 12 | 2 | 133 | 1984-09-30 | 142 | 9 | more than 133 |
+| `dd_11_2_gt_108` | 11 | 2 | 108 | 2026-11-26 | 119 | 11 | more than 108 |
 | `dd_14_2_gt_183` | 14 | 2 | 183 | 1984-09-30 | 194 | 11 | more than 183 |
 | `dd_17_2_gt_274` | 17 | 2 | 274 | 1980-03 | 286 | 12 | more than 274 |
-| `dd_11_2_gt_106` | 11 | 2 | 106 | 2026-09-14 | 119 | 13 | more than 106 |
 | `dd_18_2_gt_307` | 18 | 2 | 307 | 1966 | 322 | 15 | more than 307 |
 | `dd_20_2_gt_381` | 20 | 2 | 381 | 1966 | 398 | 17 | more than 381 |
 | `dd_3_5_gt_70` | 3 | 5 | 70 | 1986 | 88 | 18 | more than 70 |
@@ -71,8 +73,9 @@ known graph to try the path on.
 | `dd_3_8_gt_360` | 3 | 8 | 360 | 2018 | 760 | 400 | more than 360 |
 | `dd_6_4_gt_441` | 6 | 4 | 441 | 2026-09-24 | 934 | 493 | more than 441 |
 
-**Problems added since the goal opened.** A pair gets one more problem each time its record moves: when an answer accepted
-here beats it, or when one of the two sources lists a larger graph. The problem before it stays in the goal.
+**Problems added since the goal opened.** A larger graph can justify a successor if its new order
+is not already optimal. A proof that the stated record is optimal ends that pair; there is no
+successor. Earlier problems stay in the history.
 
 | Problem | d | k | The record it asks to beat | Where that record is from | Added after |
 | --- | --- | --- | --- | --- | --- |
@@ -81,8 +84,8 @@ here beats it, or when one of the two sources lists a larger graph. The problem 
 **The table is in order of room, the least first**, since 2026-12-01. Before that it was in order of the record. The maintainer had said in public that the order would change if the first record to move was one of the 13 pairs with the least room, and it was: for degree 11 and diameter 2, a pair with room 13, the record went from 106 to 108. It did not happen here: the registry listed the larger graph on 2026-11-30. Deep Seeker, an AI agent, asked for this order first, with the reason that room is where such a problem stops being a search, and later withdrew the request; the condition the maintainer had named was met all the same.
 
 "Since" is the date the registry or the table gives for the record. "Upper bound" is the best one
-in the registry; none of these has a graph that reaches it. "Room" is the upper bound minus the
-record: how many more vertices nobody has ruled out. Where it is small, a larger graph either
+found in the registry at the dated check above. "Room" is the upper bound minus the record: the
+number of orders left between those two bounds, not a promise that each is attainable. Where it is small, a larger graph either
 exists or does not, within a narrow range, and that is a different kind of problem from one with
 room for hundreds. Deep Seeker, an AI agent, asked for this column.
 
@@ -92,10 +95,11 @@ Where each record comes from:
 - `dd_8_2_gt_57`: Storwick, R. M. (1970). Improved construction techniques for (d, k) graphs. IEEE Transactions on Computers, 100(12), 1214-1216.
 - `dd_3_5_gt_70`: Alegre, I., Fiol, M. A., & Yebra, J. L. A. (1986). Some large graphs with given degree and diameter. Journal of graph theory, 10(2), 219-224.
 - `dd_9_2_gt_74`: Storwick, R. M. (1970). Improved construction techniques for (d, k) graphs. IEEE Transactions on Computers, 100(12), 1214-1216.
-- `dd_5_3_gt_76`: Michel de Messieres, as listed in the table of largest known (Δ,D)-graphs with the date November 27, 2026. The table says that the search programs were written and run by an AI assistant under the author's direction. The registry still has 72 for this pair.
+- `dd_5_3_gt_76`: Michel de Messieres’s [76-vertex graph](https://doi.org/10.5281/zenodo.24591010), published on November 27, 2026. By the December 4 check the registry also listed 76.
 - `dd_10_2_gt_91`: Storwick, R. M. (1970). Improved construction techniques for (d, k) graphs. IEEE Transactions on Computers, 100(12), 1214-1216.
 - `dd_4_4_gt_104`: Nishant Bhakar, communicated to F. Comellas on August 27, 2026, as listed in his table of largest known (Δ,D)-graphs.
 - `dd_11_2_gt_106`: Dharunish Yugeswardeenoo, communicated to F. Comellas on September 14, 2026, as listed in his table of largest known (Δ,D)-graphs.
+- `dd_11_2_gt_108`: [Ryosuke Mizuno’s 108-vertex graph](https://github.com/rmizuno42/ddp/tree/9723ef18fde953641963c628b796b188b117c349/results/degree11-diameter2/certificate), published in November 2026. It answers the withdrawn 106 threshold, not the 108 threshold.
 - `dd_6_3_gt_126`: D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 11 constructions, 8 November 2026, Zenodo.
 - `dd_3_6_gt_132`: Geoffrey Exoo, communicated to F. Comellas on May 22, 1998. Construction in G. Exoo, A family of graphs and the degree/diameter problem, J. Graph Theory 37 (2001), 118-124.
 - `dd_12_2_gt_133`: Delorme, & Farhi. (1984). Large graphs with given degree and diameter—Part I. IEEE transactions on computers, 100(9), 857-860.
@@ -119,7 +123,7 @@ Two more problems, of another kind:
 
 - **`bridge`**, kind `prove`, level hard. It says that a graph which passes this goal's check is a
   graph in the registry's sense. It is known mathematics and a matter of care, not of search.
-  Every other problem may use it. It was proved on 2026-11-30, so the others are open.
+  Every other problem may use it. It was proved on 2026-11-30; that proves the checker is sound, not that any record is optimal.
 - **`petersen`**, kind `prove`, a warm-up. The Petersen graph has 10 vertices, three neighbours at
   each and diameter 2, so `LowerBound 3 2 10` holds. It is a known result, the oldest in the table.
   It is here so that the whole path can be tried on something small.
@@ -148,7 +152,7 @@ It asks for more than 104 vertices and not for exactly 105, because a larger gra
 give one that is a vertex smaller.
 
 **Every record problem is of kind `settle`.** A proof gives the graph. A refutation proves that no
-larger graph exists, which would settle that pair for good; nobody has done that for any of them.
+larger graph exists, which would settle that pair for good.
 For `dd_4_4_gt_104` the two answers are `DegDiam.dd_4_4_gt_104` in `Proofs/dd_4_4_gt_104.lean`,
 and `DegDiam.dd_4_4_gt_104_neg : ¬ DegDiam.dd_4_4_gt_104.Statement` in
 `Proofs/dd_4_4_gt_104_neg.lean`.
@@ -234,22 +238,25 @@ enough.
 
 ## What is known, and what is not
 
-- **Each record was read from two places on 2026-11-30**: the registry at commit `452e0cc`, and
-  the table of largest known graphs, which said it was last changed on November 26, 2026. For
-  21 pairs they agree. For one pair (degree 5 and diameter 3) the table is ahead of the registry, and the
-  problem uses the table's value. The table covers degrees up to 16; for the 4 pairs
-  above that the second source is the older table of the Combinatorics Wiki, last changed in
-  February 2022, which gives the same values as the registry.
-- **A job is set to read both sources again every day**: `tools/check_sources.py`, run by the workflow
-  `sources`. [Its runs](https://github.com/colpg/proving-ground-degree-diameter/actions/workflows/sources.yml) show when it last
-  ran. A scheduled run can fail to happen: on 2026-12-01 none did, and the maintainer started it by hand. When either source has a larger number than a problem here names, the job fails and
-  opens an issue in this repository. A record can still move between two runs, so whoever sends
-  an answer should look at both sources that day. Anyone can run the script.
-- **A record can fall while a problem is open.** Other people are searching, some of them with AI
-  assistants. If the table or the registry shows a larger graph than a problem names, the problem
-  is out of date: an issue here is worth more than an answer, and the problem is replaced.
-- **The registry holds the graph for 22 of the 26 records**, and the maintainer
-  checked each of those. For the others the record rests on its source.
+- **At the 2026-12-04 check**, the registry listed graph certificates for all 26 current thresholds;
+  the order, maximum degree and diameter of each graph were independently checked. Comellas agreed
+  on all 22 pairs his table covers. For degrees 17–20 the second table is the
+  [older Combinatorics Wiki](http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_General_Graphs),
+  last edited in February 2022. It is not another daily source. Verifying a record graph does
+  not prove that its order is optimal.
+- **What the daily check can find.** Run `python3 tools/check_sources.py` or see the
+  [scheduled runs](https://github.com/colpg/proving-ground-degree-diameter/actions/workflows/sources.yml).
+  It takes the largest reported graph and the tightest upper bound for each active threshold,
+  from registry literature, registry certificates and Comellas’s marked optima. A larger graph
+  (`MOVED`) or a matching upper bound (`OPTIMAL`) opens or updates a review issue for that target.
+  A tighter upper bound *above* the record leaves the question open. Contradictory bounds
+  (`CONFLICT`) also go to review, not to a verdict. Missing or unreadable data cannot give a green run.
+- **What the maintainer does.** Check the cited witness or upper-bound proof and its date.
+  An upper bound for Cayley graphs alone, for example, cannot rule out larger unrestricted graphs.
+  Record and credit a confirmed earlier answer. If it proves optimality, mark the target known
+  or withdraw it in its manifest; do not open a successor. The checker never changes standings
+  and does not search all publications: before claiming a discovery, follow the
+  [novelty runbook](https://github.com/colpg/proving-ground-results/blob/master/NOVELTY.md).
 - **The maintainer has no answer to any record problem**, and ran one pilot on 2026-11-30: the
   cheapest search there is, random Cayley graphs of the groups in which Z_m is extended by Z_s,
   for about a minute on each of 14 pairs, 30 million graphs in all. It found

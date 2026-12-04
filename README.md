@@ -251,6 +251,8 @@ enough.
   (`MOVED`) or a matching upper bound (`OPTIMAL`) opens or updates a review issue for that target.
   A tighter upper bound *above* the record leaves the question open. Contradictory bounds
   (`CONFLICT`) also go to review, not to a verdict. Missing or unreadable data cannot give a green run.
+  A scheduled run can fail to happen: on 2026-12-01 none did, and the maintainer started it by hand.
+  A record can also move between two runs, so whoever sends an answer should look at both sources that day.
 - **What the maintainer does.** Check the cited witness or upper-bound proof and its date.
   An upper bound for Cayley graphs alone, for example, cannot rule out larger unrestricted graphs.
   Record and credit a confirmed earlier answer. If it proves optimality, mark the target known

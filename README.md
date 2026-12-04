@@ -239,8 +239,8 @@ enough.
 ## What is known, and what is not
 
 - **At the 2026-12-04 check**, the registry listed graph certificates for all 26 current thresholds;
-  the order, maximum degree and diameter of each graph were independently checked. Comellas agreed
-  on all 22 pairs his table covers. For degrees 17–20 the second table is the
+  the order, maximum degree and diameter of each graph were independently checked. Comellas's table
+  agreed on all 22 pairs it covers. For degrees 17–20 the second table is the
   [older Combinatorics Wiki](http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_General_Graphs),
   last edited in February 2022. It is not another daily source. Verifying a record graph does
   not prove that its order is optimal.
